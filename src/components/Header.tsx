@@ -4,6 +4,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 
 const navItems = [
   { to: '/', label: 'Home' },
+  { to: '/gatech', label: 'Georgia Tech' },
   { to: '/sysml', label: 'SysML' },
   { to: '/scratchpad', label: 'Scratchpad' },
 ] as const
