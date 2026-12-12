@@ -2,12 +2,16 @@ import { createFileRoute } from '@tanstack/react-router'
 import {
   ArrowUpRight,
   BookOpen,
+  Cloud,
+  Database,
   FileText,
+  FolderGit2,
   Library,
   Link as LinkIcon,
   List,
   MousePointerClick,
   PenLine,
+  ScrollText,
   Users,
   Video,
   type LucideIcon,
@@ -27,6 +31,11 @@ const kindIcon: Record<string, LucideIcon> = {
   article: FileText,
   book: BookOpen,
   guide: BookOpen,
+  docs: BookOpen,
+  paper: ScrollText,
+  repo: FolderGit2,
+  dataset: Database,
+  service: Cloud,
   channel: Video,
   interactive: MousePointerClick,
   collection: Library,
@@ -42,8 +51,7 @@ function SysmlCorner() {
           SysML
         </h1>
         <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-          A curated, opinionated collection on systems for ML &mdash; inference,
-          model serving, and the infrastructure underneath.
+          A catalog of the systems-for-ML resources I keep coming back to.
         </p>
       </section>
 
