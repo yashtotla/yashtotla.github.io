@@ -52,7 +52,7 @@ const links = [
     icon: LinkedinIcon,
   },
   { href: 'https://x.com/yashtotla_', label: 'X', icon: XIcon },
-  { href: 'mailto:yashtotla98@gmail.com', label: 'Email', icon: MailIcon },
+  { href: 'mailto:ytotla3@gmail.com', label: 'Email', icon: MailIcon },
 ]
 
 export function SocialLinks({ className }: { className?: string }) {
@@ -73,6 +73,14 @@ export function SocialLinks({ className }: { className?: string }) {
           <Icon className="size-5" />
         </a>
       ))}
+      <a
+        href="/Yash_Totla_Resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="rounded-md border px-2.5 py-0.5 text-sm transition-colors hover:bg-muted hover:text-foreground"
+      >
+        Resume
+      </a>
     </div>
   )
 }
