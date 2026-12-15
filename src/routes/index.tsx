@@ -22,11 +22,7 @@ function HomePage() {
           Distributed-systems engineer, now researching systems for AI at
           Georgia Tech.
         </p>
-        <p className="mt-4 flex items-start gap-2 text-sm text-foreground/80">
-          <span
-            aria-hidden="true"
-            className="mt-1.5 size-2 shrink-0 rounded-full bg-emerald-500"
-          />
+        <p className="mt-4 text-sm text-foreground/80">
           Looking for summer 2027 research engineering internships.
         </p>
         <SocialLinks className="mt-6" />

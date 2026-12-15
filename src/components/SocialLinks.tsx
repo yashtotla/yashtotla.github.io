@@ -1,3 +1,5 @@
+import { FileText } from 'lucide-react'
+
 import { cn } from '@/lib/utils'
 
 type IconProps = { className?: string }
@@ -53,6 +55,7 @@ const links = [
   },
   { href: 'https://x.com/yashtotla_', label: 'X', icon: XIcon },
   { href: 'mailto:ytotla3@gmail.com', label: 'Email', icon: MailIcon },
+  { href: '/Yash_Totla_Resume.pdf', label: 'Resume', icon: FileText },
 ]
 
 export function SocialLinks({ className }: { className?: string }) {
@@ -64,8 +67,8 @@ export function SocialLinks({ className }: { className?: string }) {
         <a
           key={label}
           href={href}
-          target={href.startsWith('http') ? '_blank' : undefined}
-          rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          target={href.startsWith('mailto:') ? undefined : '_blank'}
+          rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
           aria-label={label}
           title={label}
           className="transition-colors hover:text-foreground"
@@ -73,14 +76,6 @@ export function SocialLinks({ className }: { className?: string }) {
           <Icon className="size-5" />
         </a>
       ))}
-      <a
-        href="/Yash_Totla_Resume.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="rounded-md border px-2.5 py-0.5 text-sm transition-colors hover:bg-muted hover:text-foreground"
-      >
-        Resume
-      </a>
     </div>
   )
 }
