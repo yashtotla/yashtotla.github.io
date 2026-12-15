@@ -76,17 +76,17 @@ export const experience: Array<TimelineEntry> = [
   },
   {
     period: 'Sep 2022 — Aug 2026',
-    role: 'Senior Software Engineer, Backend',
+    role: 'Senior Software Engineer, Founding Engineer',
     org: 'TruFin Labs',
     location: 'London, UK',
     kind: 'work',
     context:
-      'Investment products for digital assets, backed by institutions like Nomura and Brevan Howard.',
+      'A $300M+ TVL digital-asset yield protocol backed by Citi, Brevan Howard and Nomura.',
     points: [
-      'Built indexer services across Solana, Near, Aptos, Injective, and Ethereum — ~3 TB/day (500 TB+/yr) over gRPC streams with a multithreaded producer–consumer architecture.',
-      'Built high-throughput, write-heavy ingestion pipelines into PostgreSQL with per-transaction atomicity, backpressure, and schema-level reindexing.',
-      'Designed a unified multi-chain backend API that abstracts five heterogeneous chains behind concurrency-optimized routing and chain-agnostic domain models.',
-      'Wrote tf_utils, an internal Python library (RPC, financial math, logging, database), and ran deploy infra on EC2 and load balancers with CI/CD and observability.',
+      'Architected and owned the backend from inception: 8 services, 5 blockchains, 125k+ lines of Python, 2,400+ tests, CI/CD, Prometheus and 99.9%+ uptime.',
+      'Built a multi-agent orchestrator that drove AI coding agents through dependency-ordered task specs and stacked pull requests to migrate the 24-endpoint staker REST API to async, cutting worst-endpoint latency from 16.9s to 3.5s.',
+      'Designed multithreaded indexer services that kept five chains at head in real time while processing 500TB+ annually, using Rust substreams modules, gRPC streams and a producer-consumer architecture.',
+      'Led a team of 3 engineers to design the Points Program that reconstructs daily user activity into time-weighted loyalty points with exactly-once, reindexable ETL runs.',
     ],
     tags: [
       'Rust',
