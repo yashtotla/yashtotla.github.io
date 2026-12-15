@@ -19,10 +19,15 @@ function HomePage() {
           Yash Totla
         </h1>
         <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-          Backend and distributed-systems engineer. I have spent the last
-          several years building high-throughput, concurrent data infrastructure
-          in fintech, and I am heading to Georgia Tech for an MSCS focused on
-          systems for AI &mdash; LLM inference and model serving.
+          Distributed-systems engineer, now researching systems for AI at
+          Georgia Tech.
+        </p>
+        <p className="mt-4 flex items-start gap-2 text-sm text-foreground/80">
+          <span
+            aria-hidden="true"
+            className="mt-1.5 size-2 shrink-0 rounded-full bg-emerald-500"
+          />
+          Looking for summer 2027 research engineering internships.
         </p>
         <SocialLinks className="mt-6" />
       </section>
