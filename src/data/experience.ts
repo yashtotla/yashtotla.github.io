@@ -2,6 +2,9 @@ export interface ConcurrentItem {
   title: string
   detail?: string
   href?: string
+  role?: string
+  period?: string
+  person?: { label: 'Advisor' | 'Instructor'; name: string; href: string }
 }
 
 export interface TimelineEntry {
@@ -24,18 +27,55 @@ export interface TimelineEntry {
 
 export const experience: Array<TimelineEntry> = [
   {
-    period: 'Incoming · 2026',
+    period: 'Aug 2026 — May 2028 (expected)',
     role: 'M.S. Computer Science',
     org: 'Georgia Tech',
     location: 'Atlanta, GA',
     kind: 'education',
-    upcoming: true,
-    context:
-      'Going deep on systems for AI — LLM inference, multimodal inference, model serving, and the infrastructure behind large models.',
-    tags: ['LLM inference', 'Model serving', 'AI systems'],
+    context: 'Coursework: Machine Learning Systems, Large Language Models.',
+    concurrent: {
+      label: 'Research and teaching',
+      items: [
+        {
+          title: 'D2I Lab',
+          href: 'https://kexinrong.github.io/lab/',
+          role: 'Graduate Researcher',
+          period: 'Aug 2026 — Present',
+          person: {
+            label: 'Advisor',
+            name: 'Prof. Kexin Rong',
+            href: 'https://kexinrong.github.io/',
+          },
+          detail:
+            'Studying whether independent LLM agents can share sandboxes to cut per-agent container cost.',
+        },
+        {
+          title: 'SAIL',
+          href: 'https://gatech-sysml.github.io/',
+          role: 'Graduate Researcher',
+          period: 'Jan 2027 — Present',
+          person: {
+            label: 'Advisor',
+            name: 'Prof. Alexey Tumanov',
+            href: 'https://faculty.cc.gatech.edu/~atumanov/',
+          },
+        },
+        {
+          title: 'CS 6150 Computing for Good',
+          href: 'https://c4g.gatech.edu/',
+          role: 'Graduate Teaching Assistant',
+          period: 'Jan 2027 — Present',
+          person: {
+            label: 'Instructor',
+            name: 'Prof. Santosh Vempala',
+            href: 'https://faculty.cc.gatech.edu/~vempala/',
+          },
+        },
+      ],
+    },
   },
   {
-    period: 'Sep 2022 — Present',
+    period: 'Sep 2022 — Aug 2026',
     role: 'Senior Software Engineer, Backend',
     org: 'TruFin Labs',
     location: 'London, UK',

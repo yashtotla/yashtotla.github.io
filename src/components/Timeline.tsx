@@ -1,7 +1,11 @@
 import type { ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
-import { experience, type TimelineEntry } from '@/data/experience'
+import {
+  experience,
+  type ConcurrentItem,
+  type TimelineEntry,
+} from '@/data/experience'
 import { cn } from '@/lib/utils'
 
 function Tag({ children }: { children: ReactNode }) {
@@ -9,6 +13,74 @@ function Tag({ children }: { children: ReactNode }) {
     <span className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
       {children}
     </span>
+  )
+}
+
+function ConcurrentTitle({
+  item,
+  className = 'text-foreground/80',
+}: {
+  item: ConcurrentItem
+  className?: string
+}) {
+  if (!item.href) {
+    return <span className={className}>{item.title}</span>
+  }
+  return (
+    <a
+      href={item.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn('group underline-offset-4 hover:underline', className)}
+    >
+      {item.title}
+      <ArrowUpRight className="ml-1 inline size-3 -translate-y-px text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+    </a>
+  )
+}
+
+// Items with a period are roles ("role · title", then dates, advisor or
+// instructor, and detail); items without one stay a single line, like the
+// BITS internships.
+function ConcurrentRow({ item }: { item: ConcurrentItem }) {
+  if (!item.period) {
+    return (
+      <li>
+        <ConcurrentTitle item={item} />
+        {item.detail ? (
+          <span className="text-muted-foreground"> — {item.detail}</span>
+        ) : null}
+      </li>
+    )
+  }
+  return (
+    <li>
+      <p>
+        {item.role ? (
+          <span className="text-foreground/80">{item.role} · </span>
+        ) : null}
+        <ConcurrentTitle item={item} className="text-muted-foreground" />
+      </p>
+      <p className="text-xs tabular-nums text-muted-foreground">
+        {item.period}
+        {item.person ? (
+          <>
+            {` · ${item.person.label}: `}
+            <a
+              href={item.person.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-muted-foreground/50 underline-offset-4 hover:text-foreground"
+            >
+              {item.person.name}
+            </a>
+          </>
+        ) : null}
+      </p>
+      {item.detail ? (
+        <p className="mt-1 text-muted-foreground">{item.detail}</p>
+      ) : null}
+    </li>
   )
 }
 
@@ -60,26 +132,16 @@ function Entry({ entry }: { entry: TimelineEntry }) {
               {entry.concurrent.label}
             </p>
           ) : null}
-          <ul className="mt-2 space-y-1 text-sm">
+          <ul
+            className={cn(
+              'mt-2 text-sm',
+              entry.concurrent.items.some((item) => item.period)
+                ? 'space-y-3'
+                : 'space-y-1',
+            )}
+          >
             {entry.concurrent.items.map((item) => (
-              <li key={item.title + (item.detail ?? '')}>
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1 text-foreground/80 underline-offset-4 hover:underline"
-                  >
-                    {item.title}
-                    <ArrowUpRight className="size-3 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-                  </a>
-                ) : (
-                  <span className="text-foreground/80">{item.title}</span>
-                )}
-                {item.detail ? (
-                  <span className="text-muted-foreground"> — {item.detail}</span>
-                ) : null}
-              </li>
+              <ConcurrentRow key={item.title + (item.detail ?? '')} item={item} />
             ))}
           </ul>
         </div>
